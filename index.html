@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FishBiz AI - Asisten Bisnis Perikanan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f8f7;
+    color: #183b3a;
+}
+
+header {
+    background: #073b3a;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #55d6be;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #073b3a, #087e75);
+    color: white;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 550px;
+    color: #d9f5ef;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #55d6be;
+    color: #073b3a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-icon {
+    font-size: 110px;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    color: #075b54;
+    margin-bottom: 10px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0000000c;
+}
+
+.feature-card h3 {
+    margin: 12px 0;
+    color: #087e75;
+}
+
+.calculator {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbdad7;
+    border-radius: 7px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #087e75;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 14px;
+    background: #087e75;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.calculate-btn:hover {
+    background: #065e58;
+}
+
+.results {
+    display: none;
+    margin-top: 30px;
+}
+
+.results h3 {
+    margin-bottom: 18px;
+    color: #075b54;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.result-card {
+    background: #e9f8f4;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.result-card p {
+    font-size: 13px;
+    color: #55716c;
+    margin-bottom: 8px;
+}
+
+.result-card h3 {
+    font-size: 21px;
+    margin: 0;
+    color: #087e75;
+}
+
+.advisor {
+    background: #f0faf7;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.advisor h3 {
+    margin-bottom: 10px;
+}
+
+.advisor p {
+    white-space: pre-line;
+}
+
+.print-btn {
+    margin-top: 20px;
+    padding: 11px 20px;
+    background: #073b3a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    text-align: center;
+}
+
+.workflow div {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.workflow h3 {
+    color: #087e75;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #073b3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-icon {
+        font-size: 75px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    header, .hero, .features-section, .workflow-section,
+    footer, .calculator form, .print-btn {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    section {
+        padding: 10px;
+    }
+
+    .results {
+        display: block !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FishBiz <span>AI</span></div>
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#kalkulator">Kalkulator</a>
+    </nav>
+</header>
+
+<section class="hero" id="beranda">
+    <div>
+        <h1>Kelola Bisnis Perikanan Lebih Cerdas dengan AI</h1>
+        <p>
+            FishBiz AI membantu pelaku usaha perikanan menghitung
+            modal, harga pokok produksi, pendapatan, keuntungan,
+            dan mendapatkan rekomendasi pengembangan bisnis.
+        </p>
+        <button onclick="document.getElementById('kalkulator').scrollIntoView({behavior:'smooth'})">
+            Mulai Analisis Bisnis
+        </button>
+    </div>
+    <div class="hero-icon">🐟</div>
+</section>
+
+<section class="features-section" id="fitur">
+    <div class="section-title">
+        <h2>Fitur Unggulan FishBiz AI</h2>
+        <p>Solusi sederhana untuk membantu pengelolaan usaha perikanan.</p>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div>💰</div>
+            <h3>Kalkulator Modal</h3>
+            <p>Menghitung total biaya yang dibutuhkan dalam kegiatan usaha.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>📊</div>
+            <h3>Analisis HPP</h3>
+            <p>Mengetahui harga pokok produksi setiap unit produk.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>📈</div>
+            <h3>Analisis Keuntungan</h3>
+            <p>Menghitung pendapatan, keuntungan, dan margin usaha.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>🤖</div>
+            <h3>AI Business Advisor</h3>
+            <p>Memberikan saran sederhana berdasarkan hasil analisis bisnis.</p>
+        </div>
+    </div>
+</section>
+
+<section id="kalkulator">
+    <div class="section-title">
+        <h2>Kalkulator Bisnis Perikanan</h2>
+        <p>Masukkan data usaha untuk mengetahui kondisi keuangan bisnis.</p>
+    </div>
+
+    <div class="calculator">
+        <form id="businessForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Usaha</label>
+                    <input type="text" id="businessName"
+                        placeholder="Contoh: Mina Sejahtera" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Produk</label>
+                    <input type="text" id="productName"
+                        placeholder="Contoh: Nugget Ikan" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Biaya Produksi (Rp)</label>
+                    <input type="number" id="totalCost"
+                        placeholder="Contoh: 500000" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Produksi (Unit)</label>
+                    <input type="number" id="productionQty"
+                        placeholder="Contoh: 100" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Harga Jual per Unit (Rp)</label>
+                    <input type="number" id="sellingPrice"
+                        placeholder="Contoh: 7500" min="1" required>
+                </div>
+            </div>
+
+            <button type="submit" class="calculate-btn">
+                Analisis Bisnis Sekarang
+            </button>
+        </form>
+
+        <div class="results" id="results">
+            <h3>📊 Hasil Analisis Bisnis</h3>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <p>Harga Pokok Produksi</p>
+                    <h3 id="hpp">Rp0</h3>
+                </div>
+
+                <div class="result-card">
+                    <p>Total Pendapatan</p>
+                    <h3 id="revenue">Rp0</h3>
+                </div>
+
+                <div class="result-card">
+                    <p>Keuntungan</p>
+                    <h3 id="profit">Rp0</h3>
+                </div>
+
+                <div class="result-card">
+                    <p>Margin Keuntungan</p>
+                    <h3 id="margin">0%</h3>
+                </div>
+
+                <div class="result-card">
+                    <p>Estimasi BEP</p>
+                    <h3 id="bep">0 Unit</h3>
+                </div>
+            </div>
+
+            <div class="advisor">
+                <h3>🤖 Rekomendasi FishBiz AI</h3>
+                <p id="advice"></p>
+            </div>
+
+            <button class="print-btn" onclick="window.print()">
+                Cetak Hasil Analisis
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="workflow-section">
+    <div class="section-title">
+        <h2>Bagaimana FishBiz AI Bekerja?</h2>
+        <p>Proses analisis bisnis dalam tiga langkah sederhana.</p>
+    </div>
+
+    <div class="workflow">
+        <div>
+            <h3>01. Input Data</h3>
+            <p>Masukkan biaya, jumlah produksi, dan harga jual.</p>
+        </div>
+
+        <div>
+            <h3>02. Proses Analisis</h3>
+            <p>Sistem menghitung indikator keuangan usaha.</p>
+        </div>
+
+        <div>
+            <h3>03. Hasil dan Saran</h3>
+            <p>Dapatkan hasil perhitungan dan rekomendasi usaha.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p><strong>FishBiz AI</strong> - Kelola Bisnis Perikanan Lebih Cerdas.</p>
+    <p>Inovasi teknologi untuk mendukung UMKM sektor perikanan.</p>
+</footer>
+
+<script>
+const formatRupiah = (number) => {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(number);
+};
+
+document.getElementById("businessForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const businessName = document.getElementById("businessName").value.trim();
+    const productName = document.getElementById("productName").value.trim();
+    const totalCost = Number(document.getElementById("totalCost").value);
+    const productionQty = Number(document.getElementById("productionQty").value);
+    const sellingPrice = Number(document.getElementById("sellingPrice").value);
+
+    if (!businessName || !productName ||
+        totalCost <= 0 || productionQty <= 0 || sellingPrice <= 0) {
+        alert("Pastikan semua data telah diisi dengan benar.");
+        return;
+    }
+
+    const hpp = totalCost / productionQty;
+    const revenue = productionQty * sellingPrice;
+    const profit = revenue - totalCost;
+    const margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+    const bep = sellingPrice > 0
+        ? Math.ceil(totalCost / sellingPrice)
+        : 0;
+
+    document.getElementById("hpp").textContent = formatRupiah(hpp);
+    document.getElementById("revenue").textContent = formatRupiah(revenue);
+    document.getElementById("profit").textContent = formatRupiah(profit);
+    document.getElementById("margin").textContent = margin.toFixed(1) + "%";
+    document.getElementById("bep").textContent = bep + " Unit";
+
+    let advice = "";
+
+    if (profit > 0 && margin >= 30) {
+        advice = "Kinerja usaha menunjukkan hasil yang positif. Pertahankan kualitas produk dan manfaatkan keuntungan untuk mengembangkan kapasitas produksi.";
+    } else if (profit > 0) {
+        advice = "Usaha sudah menghasilkan keuntungan, tetapi margin masih dapat ditingkatkan. Evaluasi biaya bahan baku, proses produksi, dan strategi penjualan.";
+    } else if (profit === 0) {
+        advice = "Usaha berada pada titik impas berdasarkan data yang dimasukkan. Pertimbangkan efisiensi biaya atau penyesuaian harga jual.";
+    } else {
+        advice = "Usaha mengalami kerugian berdasarkan data yang dimasukkan. Evaluasi biaya produksi dan harga jual agar pendapatan dapat menutup biaya.";
+    }
+
+    advice += "\n\nCatatan: Rekomendasi ini dibuat berdasarkan aturan analisis sederhana, bukan hasil model AI generatif.";
+
+    document.getElementById("advice").textContent = advice;
+    document.getElementById("results").style.display = "block";
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+</script>
+
+</body>
+</html>
